@@ -88,10 +88,16 @@ entry := fmt.Sprintf(
 	fmt.Println("Message:", messageBody.Message)
 
 }
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(`{"status":"ok"}`))
+}
 
 func main() {
 
 	http.HandleFunc("/send-message", messageHandler)
+	http.HandleFunc("/", healthHandler)
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "3000"
