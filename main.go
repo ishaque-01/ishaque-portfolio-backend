@@ -92,8 +92,12 @@ entry := fmt.Sprintf(
 func main() {
 
 	http.HandleFunc("/send-message", messageHandler)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "3000"
+	}
 
-	if err := http.ListenAndServe(":8080", nil); err != nil {
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
 
 	}
 
